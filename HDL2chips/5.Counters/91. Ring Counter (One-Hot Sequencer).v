@@ -11,7 +11,7 @@ module ring_counter #(
         if (rst)
             count <= {{(WIDTH-1){1'b0}}, 1'b1};
         else if (en) begin
-            if ((count != {WIDTH{1'b0}}) && ((count & (count - 1'b1)) == {WIDTH{1'b0}}))
+            if ((count != {WIDTH{1'b0}}) && ((count & (count - 1)) == {WIDTH{1'b0}}))
                 count <= {count[WIDTH-2:0], count[WIDTH-1]};
             else
                 count <= {{(WIDTH-1){1'b0}}, 1'b1};
